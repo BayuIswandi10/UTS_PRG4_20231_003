@@ -1,0 +1,47 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model UTS_PRG4_20231_003.Models.PembelianModel
+@{
+    ViewData["Title"] = "Tambah Pembelian";
+}
+<div class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="card-title">Tambah Pembelian</h4>
+                    </div>
+                    <div class="card-body">
+                        <form asp-controller="Pembelian" asp-action="Create" method="post">
+
+                            <div class="form-group">
+                                <label>Nama Mobil</label>
+                                <select asp-for="id_mobil" class="form-control" style="height: 55px;">
+                                    <option value="0">Pilih Mobil</option>
+                                    @foreach (var mobil in ViewBag.MobilList)
+                                    {
+                                        <option value="@mobil.Id">@mobil.NamaMobil</option>
+                                    }
+                                </select>
+                                <span asp-validation-for="id_mobil" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="jumlah" class="control-label">Jumlah Mobil</label>
+                                <input asp-for="jumlah" class="form-control" />
+                                <span asp-validation-for="jumlah" class="text-danger"></span>
+                            </div>
+
+                            <br />
+                            <div class="form-group">
+                                <button type="submit" class="btn btn-primary">Simpan</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
